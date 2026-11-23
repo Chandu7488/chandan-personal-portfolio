@@ -1,11 +1,11 @@
-import { User, Code2, ShoppingCart, Cloud, GraduationCap, MapPin, Building, Briefcase } from 'lucide-react';
+import { User, Code2, ShoppingCart, Zap, GraduationCap, MapPin, Building, Briefcase } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 /**
  * About Component
  * 
- * Tells Chandan's career journey, combining modern React/MERN fundamentals,
- * production e-commerce engineering, and modern cloud technologies.
+ * Tells Chandan's career journey, combining modern full-stack MERN expertise,
+ * enterprise Magento 2 (Hyvä) engineering, and core JavaScript performance.
  */
 export default function About() {
   const { personal } = portfolioData;
@@ -16,24 +16,24 @@ export default function About() {
       color: "text-cyan-400",
       bg: "bg-cyan-500/10",
       border: "border-cyan-500/20",
-      title: "Modern Frontend & MERN Foundation",
-      description: "Trained intensively in React.js, Node.js, Express, and MongoDB. Passionate about component reusability, clean hooks, state management, and mobile-first Tailwind design.",
+      title: "Full-Stack MERN Architecture",
+      description: "Hands-on experience architecting full-stack applications with MongoDB, Express.js, React.js, and Node.js. Proficient in designing scalable REST APIs, managing database schemas, state management, and deploying live applications on Vercel.",
     },
     {
       icon: ShoppingCart,
-      color: "text-emerald-400",
-      bg: "bg-emerald-500/10",
-      border: "border-emerald-500/20",
-      title: "High-Performance E-Commerce (Hyvä)",
-      description: "Sole owner of live production store store.magebytes.com. Master of Hyvä themes, cutting bloat, building custom PHP backend modules, and driving Lighthouse scores to 99.",
-    },
-    {
-      icon: Cloud,
       color: "text-indigo-400",
       bg: "bg-indigo-500/10",
       border: "border-indigo-500/20",
-      title: "Cloud & Adobe App Builder",
-      description: "Actively researching and integrating Adobe App Builder — leveraging serverless Node.js actions, event-driven architectures, and headless React frontends.",
+      title: "Production Magento 2 & Hyvä Themes",
+      description: "Sole manager of live production marketplace store.magebytes.com. Master of Hyvä storefronts (Tailwind CSS, Alpine.js), engineering custom PHP modules, building Satis Composer licensing, and managing stores end to end.",
+    },
+    {
+      icon: Zap,
+      color: "text-emerald-400",
+      bg: "bg-emerald-500/10",
+      border: "border-emerald-500/20",
+      title: "Deep JavaScript (ES6+) & Performance",
+      description: "Strong command of core JavaScript fundamentals, asynchronous event-driven flows, and Web APIs. Proven track record driving Google Lighthouse performance to 99/100 across live production web platforms.",
     },
   ];
 
@@ -48,10 +48,10 @@ export default function About() {
             <span>Get To Know Me</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Engineering Web Apps with <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Precision & Speed</span>
+            Engineering Web Apps with <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">Precision & Speed</span>
           </h2>
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
-            Bridging modern JavaScript frameworks with real-world production systems. Here's a look at my background and how I build software.
+            Bridging full-stack modern JavaScript development with high-performance production commerce systems.
           </p>
         </div>
 
@@ -66,7 +66,7 @@ export default function About() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white">{personal.name}</h3>
-                <p className="text-xs text-cyan-400 font-mono">{personal.role} @ {personal.company}</p>
+                <p className="text-xs text-cyan-400 font-mono">{personal.role}</p>
                 <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-1">
                   <MapPin className="w-3 h-3 text-slate-400" />
                   <span>{personal.location}</span>
@@ -135,8 +135,8 @@ export default function About() {
 
             {/* Quick Quote / Philosophy Banner */}
             <div className="p-5 rounded-2xl bg-gradient-to-r from-cyan-950/40 via-indigo-950/30 to-slate-900/40 border border-cyan-800/30 text-xs sm:text-sm text-slate-300">
-              <span className="text-cyan-400 font-mono font-semibold">My Goal: </span>
-              "To write human-readable, maintainable code that delivers blistering-fast load times and an exceptional user experience on every device."
+              <span className="text-cyan-400 font-mono font-semibold">Engineering Philosophy: </span>
+              "Write modular, human-readable code with clean architectural boundaries, robust database connectivity, and maximum client-side performance."
             </div>
           </div>
 

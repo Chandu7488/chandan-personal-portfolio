@@ -1,12 +1,11 @@
-import { ArrowRight, Download, Mail, Sparkles, Zap, ShieldCheck, Award } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { ArrowRight, Mail, Zap, ExternalLink } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 /**
  * Hero Component
  * 
  * The main landing section of the portfolio.
- * Uses Tailwind flexbox, CSS radial gradients, glassmorphism cards, and interactive hover states.
+ * Gives balanced weightage to MERN, Magento 2 (Hyvä), and modern JavaScript.
  */
 export default function Hero() {
   const { personal, stats } = portfolioData;
@@ -34,7 +33,7 @@ export default function Hero() {
           </span>
           <span className="hidden sm:inline-block w-1 h-1 rounded-full bg-slate-600" />
           <span className="hidden sm:inline-block text-xs text-cyan-400 font-mono">
-            Noida, India
+            {personal.location}
           </span>
         </div>
 
@@ -46,13 +45,13 @@ export default function Hero() {
           </span>
           <br />
           <span className="text-2xl sm:text-4xl lg:text-5xl font-bold text-slate-300 font-sans mt-2 block">
-            Software Developer & Full-Stack Engineer
+            Software Developer | Full Stack Developer
           </span>
         </h1>
 
         {/* Narrative / Intro */}
         <p className="max-w-3xl mx-auto text-base sm:text-lg text-slate-400 mb-8 leading-relaxed">
-          Currently engineering at <span className="text-white font-medium">Magebytes Pvt. Ltd.</span> Sole owner of live production store <span className="text-cyan-300 font-mono text-sm underline decoration-cyan-500/40">store.magebytes.com</span>. Specialized in building ultra-fast web interfaces with <span className="text-slate-200 font-medium">React.js</span> & <span className="text-slate-200 font-medium">Tailwind CSS</span>, scaling <span className="text-slate-200 font-medium">Magento 2 (Hyvä)</span> performance up to <span className="text-emerald-400 font-semibold">99/100 Lighthouse</span>, and expanding into cloud-native <span className="text-indigo-300 font-medium">Adobe App Builder</span>.
+          1+ year of professional experience building scalable web applications. Hands-on expertise in full-stack <span className="text-white font-semibold">MERN</span> (<span className="text-slate-200">MongoDB, Express.js, React.js, Node.js</span>) and modern <span className="text-cyan-300 font-medium">JavaScript (ES6+)</span>, alongside production ownership of <span className="text-indigo-300 font-semibold">Magento 2 (Hyvä Themes)</span> platforms with <span className="text-emerald-400 font-semibold">99/100 Lighthouse performance</span>.
         </p>
 
         {/* CTA Buttons */}
@@ -61,7 +60,7 @@ export default function Hero() {
             href="#projects"
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transform hover:-translate-y-0.5 transition-all"
           >
-            <span>View Featured Projects</span>
+            <span>Explore Live Projects</span>
             <ArrowRight className="w-4 h-4" />
           </a>
 
@@ -74,11 +73,11 @@ export default function Hero() {
           </a>
 
           <a
-            href={`mailto:${personal.email}?subject=Portfolio%20Inquiry%20-%20Software%20Developer`}
+            href={`mailto:${personal.email}?subject=Job%20Opportunity%20-%20Software%20Developer%20%7C%20Full%20Stack`}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white bg-slate-900/50 hover:bg-slate-800/60 border border-slate-800 transition-all"
           >
             <Mail className="w-4 h-4 text-cyan-400" />
-            <span>Contact Me</span>
+            <span>Get in Touch</span>
           </a>
         </div>
 
@@ -104,8 +103,8 @@ export default function Hero() {
 
         {/* Floating tech badge strip */}
         <div className="mt-12 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs font-mono text-slate-400">
-          <span className="text-slate-400">Core Expertise:</span>
-          {['React.js', 'Tailwind CSS', 'Magento 2 (Hyvä)', 'Adobe App Builder', 'Node.js / MERN', 'PHP & MySQL', 'Lighthouse 99'].map((tech) => (
+          <span className="text-slate-400">Core Toolkit:</span>
+          {['Full-Stack MERN', 'React.js', 'Node.js & Express', 'MongoDB', 'JavaScript (ES6+)', 'Magento 2', 'Hyvä Themes', 'Tailwind CSS', 'Lighthouse 99'].map((tech) => (
             <span
               key={tech}
               className="px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors"

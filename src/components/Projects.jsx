@@ -7,15 +7,15 @@ import { portfolioData } from '../data/portfolioData';
  * Projects Component
  * 
  * Demonstrates:
- * 1. React useState to filter projects dynamically by category (All, Production, Full-Stack, Cloud).
+ * 1. React useState to filter projects dynamically by category (All, Full-Stack MERN, Production E-Commerce, etc.).
  * 2. Array.filter() & Array.map() idioms for clean declarative rendering.
- * 3. Conditional rendering of External and GitHub action buttons.
+ * 3. Simultaneous rendering of Live Demo and GitHub buttons.
  */
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
   const { projects } = portfolioData;
 
-  const filterOptions = ['All', 'Production', 'Full-Stack', 'Cloud & Systems'];
+  const filterOptions = ['All', 'Full-Stack MERN', 'Production E-Commerce', 'Full-Stack Systems', 'Frontend & React'];
 
   const filteredProjects = projects.filter((project) => {
     if (activeFilter === 'All') return true;
@@ -30,13 +30,13 @@ export default function Projects() {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 text-xs font-mono font-medium mb-3">
             <FolderGit2 className="w-3.5 h-3.5" />
-            <span>Portfolio Showcase</span>
+            <span>Featured Portfolio Works</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Projects & Systems</span>
+            Projects & <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">Deployed Systems</span>
           </h2>
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
-            From live high-traffic e-commerce storefronts to full-stack applications and cloud microservices.
+            Live deployed MERN full-stack web applications on Vercel, alongside production-grade Magento 2 (Hyvä) e-commerce platforms.
           </p>
 
           {/* Filter Pills */}
@@ -90,7 +90,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noreferrer"
                         className="p-1.5 text-cyan-400 hover:text-cyan-300 hover:bg-cyan-950/60 rounded-lg transition-colors flex items-center gap-1 text-xs font-medium"
-                        title="Visit Live Store"
+                        title="Open Live App"
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
@@ -122,7 +122,7 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Bottom: Tech Stack Pills & Action Button */}
+              {/* Bottom: Tech Stack Pills & Action Buttons */}
               <div className="pt-4 border-t border-slate-800/80">
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {project.techStack.map((tech) => (
@@ -135,31 +135,40 @@ export default function Projects() {
                   ))}
                 </div>
 
-                {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors"
-                  >
-                    <span>Visit Live Store</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                ) : project.githubUrl ? (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-800 transition-colors"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    <span>View on GitHub</span>
-                  </a>
-                ) : (
-                  <div className="w-full text-center py-2 text-xs text-slate-400 font-mono">
-                    Enterprise Project
-                  </div>
-                )}
+                {/* Action Buttons row */}
+                <div className="flex items-center gap-2">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 shadow-md shadow-cyan-500/15 transition-all"
+                    >
+                      <span>Live App</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`${
+                        project.liveUrl ? 'px-3' : 'w-full'
+                      } inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 transition-colors`}
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+
+                  {!project.liveUrl && !project.githubUrl && (
+                    <div className="w-full text-center py-2 text-xs text-slate-400 font-mono">
+                      Enterprise Production Module
+                    </div>
+                  )}
+                </div>
               </div>
 
             </div>

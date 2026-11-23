@@ -1,18 +1,18 @@
-import { Wrench, Check, Sparkles, Code2, Database, ShoppingBag, Gauge } from 'lucide-react';
+import { Wrench, Check, Sparkles, Code2, Database, ShoppingBag, Gauge, Server, Layers } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 /**
  * Skills Component
  * 
  * Shows Chandan's categorized technical toolkit.
- * Highlights both MERN stack capabilities and specialized Hyvä / Adobe App Builder tools.
+ * Gives balanced weightage to MERN, Magento 2 (Hyvä), and Core JavaScript.
  */
 export default function Skills() {
   const { skillCategories } = portfolioData;
 
   const categoryIcons = {
-    "Frontend Development": Code2,
-    "Backend & Cloud": Database,
+    "MERN & Modern Frontend": Code2,
+    "Backend & REST APIs": Server,
     "Databases & E-Commerce": ShoppingBag,
     "Performance & Tools": Gauge,
   };
@@ -28,10 +28,10 @@ export default function Skills() {
             <span>Technical Capabilities</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Technology Stack</span>
+            Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">Technology Stack</span>
           </h2>
           <p className="mt-3 text-slate-400 text-sm sm:text-base leading-relaxed">
-            A balanced toolkit combining high-performance modern web development with enterprise e-commerce platforms.
+            Balanced full-stack MERN expertise, enterprise Magento 2 (Hyvä) architecture, and high-performance JavaScript engineering.
           </p>
         </div>
 
